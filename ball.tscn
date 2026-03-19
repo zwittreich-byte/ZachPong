@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://qxjdxd2t2chv"]
+
+[ext_resource type="Script" uid="uid://b4vfrenrmxs3x" path="res://ball.gd" id="1_x8fbi"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_41u45"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x8fbi"]
+size = Vector2(24, 28)
+
+[node name="ball" type="CharacterBody2D" unique_id=911150614]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_x8fbi")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=15251547]
+position = Vector2(2, -2)
+scale = Vector2(25.249998, 28.249998)
+texture = SubResource("PlaceholderTexture2D_41u45")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=781607480]
+position = Vector2(2, -2)
+shape = SubResource("RectangleShape2D_x8fbi")

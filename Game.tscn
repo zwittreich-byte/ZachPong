@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://bfhxj4grv3etl"]
+
+[ext_resource type="Script" uid="uid://b4i3sv8ugwkov" path="res://game.gd" id="1_u44n3"]
+[ext_resource type="PackedScene" uid="uid://b847tou2j5756" path="res://player.tscn" id="1_wbfu4"]
+[ext_resource type="PackedScene" uid="uid://qxjdxd2t2chv" path="res://ball.tscn" id="2_xkndl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6ubv3"]
+size = Vector2(1274.75, 23)
+
+[node name="Node2D" type="Node2D" unique_id=1734838334]
+script = ExtResource("1_u44n3")
+
+[node name="top" type="Area2D" parent="." unique_id=879576668]
+position = Vector2(-23, -23)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="top" unique_id=548082855]
+position = Vector2(597, 27)
+shape = SubResource("RectangleShape2D_6ubv3")
+
+[node name="bottom" type="Area2D" parent="." unique_id=66699794]
+position = Vector2(-23, -23)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bottom" unique_id=1383080590]
+position = Vector2(589, 675)
+shape = SubResource("RectangleShape2D_6ubv3")
+
+[node name="left" type="Area2D" parent="." unique_id=18889593]
+position = Vector2(-23, -23)
+rotation = -1.5753741
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="left" unique_id=1906373906]
+position = Vector2(-299.05637, 11.631108)
+rotation = 0.004998459
+shape = SubResource("RectangleShape2D_6ubv3")
+
+[node name="right" type="Area2D" parent="." unique_id=762981670]
+position = Vector2(-23, -23)
+rotation = -1.5753741
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="right" unique_id=868895168]
+position = Vector2(-308.43073, 1185.6006)
+rotation = 0.004998459
+shape = SubResource("RectangleShape2D_6ubv3")
+
+[node name="Player" parent="." unique_id=1635122086 instance=ExtResource("1_wbfu4")]
+position = Vector2(57, 245)
+
+[node name="Player2" parent="." unique_id=1946392571 instance=ExtResource("1_wbfu4")]
+position = Vector2(1080, 246)
+side = "p2"
+
+[node name="ball" parent="." unique_id=911150614 instance=ExtResource("2_xkndl")]
+position = Vector2(556, 283)
+
+[connection signal="body_entered" from="top" to="." method="_on_top_body_entered"]
+[connection signal="body_entered" from="bottom" to="." method="_on_bottom_body_entered"]
+[connection signal="body_entered" from="left" to="." method="_on_left_body_entered"]
+[connection signal="body_entered" from="right" to="." method="_on_right_body_entered"]
